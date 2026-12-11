@@ -142,6 +142,7 @@ class CalcGaussChargePotential:
             raise
         self.Ga2s = self.gauss_charge_model.grids.xy_grids.Ga2
         self.Gb2s = self.gauss_charge_model.grids.xy_grids.Gb2
+        self.G2 = self.gauss_charge_model.grids.xy_grids.G2
 
     @property
     def xy_grids(self):
@@ -170,8 +171,7 @@ class CalcGaussChargePotential:
         factors = []
         Gzs = self.gauss_charge_model.grids.z_grid.Gs
         for i_gz, gz in enumerate(Gzs):
-            inv_rho_by_mz = [x_rec_e[i_gz - i_gz_prime] * self.Ga2s[i_ga] +
-                             y_rec_e[i_gz - i_gz_prime] * self.Gb2s[i_gb] +
+            inv_rho_by_mz = [x_rec_e[i_gz - i_gz_prime] * self.G2[i_ga, i_gb] +
                              z_rec_e[i_gz - i_gz_prime] * gz * gz_prime
                              for i_gz_prime, gz_prime in enumerate(Gzs)]
             if i_ga == 0 and i_gb == 0 and i_gz == 0:
