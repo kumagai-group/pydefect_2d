@@ -114,6 +114,15 @@ class XYGrids(MSONable):
         min_Gb_2 = np.inner(self.rec_b_lat, self.rec_b_lat)
         return min_Gb_2 * reduced_zone_indices(self.b_num_grid) ** 2
 
+    @cached_property
+    def G2(self) -> np.array:
+        """|G|^2 = |i a* + j b*|^2 incl. cross term (non-orthogonal)"""
+        i = reduced_zone_indices(self.a_num_grid)
+        j = reduced_zone_indices(self.b_num_grid)
+        G = (i[:, None, None] * self.rec_a_lat[None, None, :]
+             + j[None, :, None] * self.rec_b_lat[None, None, :])
+        return (G ** 2).sum(axis=-1)
+
     @property
     def x_cross_y(self):
         return np.cross(self.a_lat, self.b_lat)
